@@ -1,3 +1,5 @@
+import { useRef } from "react";
+
 type WorkCardProps = {
   title: string;
   video_url: string;
@@ -13,15 +15,22 @@ const WorkCard = ({
   padding,
   attributesData,
 }: WorkCardProps) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handleVideoPlay = () => {
+    const video = videoRef.current as HTMLVideoElement;
+    video.play().catch(() => console.log("Autoplay prevented"));
+  };
+
   return (
-    <div
-      className={`h-min-[75vh] rounded-2xl shadow ${padding || ""}  bg-white`}
-    >
+    <div className={`h-min-[75vh]  shadow ${padding || ""}  bg-white`}>
       <video
         muted
-        controls
-        className={` h-[60vh] w-full ${fit} video  rounded-t-(--radius) `}
-        src={video_url || "/videos/store_video.mp4"}
+        loop
+        ref={videoRef}
+        onMouseEnter={handleVideoPlay}
+        className={` h-[60vh] w-full ${fit} video `}
+        src={video_url || "/videos/amf_video.mp4"}
       ></video>
       <div className="p-4">
         <p className="text-2xl mb-4 ">{title || "Amaeton Fashion House"}</p>

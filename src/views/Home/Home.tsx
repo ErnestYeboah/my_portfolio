@@ -31,14 +31,15 @@ const Home = () => {
       <div className="hero_section">
         <div>
           <h1 className="text-4xl max-[992px]:text-center font-medium my-4 ">
-            FRONTEND DEVELOPER & <br />{" "}
-            <span className="title_span">MOBILE DEVELOPER</span>
+            <span className="text-(--accent-color)">FULLSTACK</span> DEVELOPER
           </h1>
           <p>
-            I build clean, user-friendly, and performant web applications and
-            also mobile applications using flutter. I love crafting intuitive
-            UI/UX experiences, an authentication system, optimizing performance,
-            and staying up-to-date with the latest web technologies.
+            A Full-Stack Developer with professional experience building
+            responsive and interactive web applications using Vue.js, React.js,
+            JavaScript, and TypeScript, I have experience in frontend
+            architecture, state management, API integration, and developing
+            user-focused applications and also hands-on experience building
+            backend applications and RESTful APIs using Node.js and Express.js.
           </p>
         </div>
         <figure data-aos="fade-up-left" className="mt-4">
@@ -57,17 +58,21 @@ const Home = () => {
           LET'S BUILD SOMETHING TOGETHER
         </h1>
         <div className="flex justify-center mb-10  items-center gap-3">
-          <button className="bg-(--accent-color) rounded-[10px]  px-[1.2rem] py-2 hover:scale-105 transition duration-200">
-            <a
-              className="gmail_link"
-              rel="noopener noreferrer"
-              target="_blank"
-              href="mailto:yeboahernest246@gmail.com"
-            >
-              Send a message
-            </a>
+          <button className="btn-12 px-[1.2rem] py-2">
+            <span>
+              {" "}
+              <a
+                className="gmail_link"
+                rel="noopener noreferrer"
+                target="_blank"
+                href="mailto:yeboahernest246@gmail.com"
+              >
+                Send a message
+              </a>
+            </span>
           </button>
-          <button className="outline outline-(--accent-color) px-[1.2rem] rounded-[10px] py-2 hover:scale-105 transition duration-200">
+
+          <button className="outline outline-(--accent-color) px-[1.2rem] rounded-(--radius) py-2 hover:scale-105 transition duration-200">
             <a
               rel="noopener noreferrer"
               target="_blank"

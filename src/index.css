@@ -10,7 +10,7 @@
   --text-color: #2e2e2e;
   --padding-min: 1rem;
   --padding: clamp(4rem, 10vw, 10cqi);
-  --radius: 10px;
+  --radius: 40px;
   --heading-size: clamp(2rem, 6vw, 3.75rem);
 }
 

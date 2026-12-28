@@ -32,13 +32,15 @@ const WorksWrapper = () => {
     "tailwind.png",
     "JavaScript-Logo.png",
     "react.png",
+    "postgres.png",
     "vue.png",
-    "sql.png",
     "typescript.png",
     "flutter.png",
     "dart.png",
-    "django.png",
     "figma.png",
+    "zod.png",
+    "redux.png",
+    "redis.png",
   ];
 
   return (
@@ -54,6 +56,12 @@ const WorksWrapper = () => {
           video_url=""
         />
         <WorkCard
+          attributesData={realEstateAttributes}
+          fit="object-cover"
+          title="Akoko Takra Official Website"
+          video_url="/videos/akoko_takra_video.mp4"
+        />
+        <WorkCard
           attributesData={stormAttributes}
           title="Mobile Storm Trivia"
           video_url="/videos/storm_video.mp4"
@@ -61,7 +69,7 @@ const WorksWrapper = () => {
         />
         <WorkCard
           attributesData={realEstateAttributes}
-          title="Real Estate Plan"
+          title="Real Estate Plan Website"
           video_url="/videos/prop.mp4"
           fit="object-cover"
         />
