@@ -1,11 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nosifer&display=swap");
 @import "tailwindcss";
 
+@font-face {
+  font-family: "helvetica";
+  src:
+    url("./assets/fonts/Helvetica-Bold.woff") format("woff"),
+    url("./assets/fonts/Helvetica-Bold.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --header_font: "Inter", sans-serif;
+  --header_font: "helvetica";
   --p-font: "Google Sans", sans-serif;
-  --primary-color: white;
-  --alt-primary-color: #f3f4f6;
+  --primary-color: #f4f5f2;
+  /* --alt-primary-color: #f7f8fa; */
   --accent-color: #15803d;
   --text-color: #2e2e2e;
   --padding-min: 1rem;
@@ -23,8 +32,48 @@ body {
   overflow-x: hidden;
 }
 
+.grid_surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.grid_surface::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgb(46 46 46 / 8%) 0 1px,
+      transparent 1px 25%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgb(46 46 46 / 5%) 0 1px,
+      transparent 1px 240px
+    );
+}
+
+.grid_surface > * {
+  position: relative;
+  z-index: 1;
+}
+
 h2 {
   font-size: var(--heading-size);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1;
+}
+
+h4 {
+  font-family: var(--p-font);
 }
 
 h1,
@@ -42,6 +91,12 @@ p {
   font-size: 1.2rem;
   font-family: var(--p-font);
   color: var(--text-color);
+}
+
+button {
+  font-family: var(--p-font);
+  border: none;
+  cursor: pointer;
 }
 
 img {

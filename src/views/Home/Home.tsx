@@ -4,19 +4,20 @@ import Navbar from "../../components/Navbar";
 import SocialLinks from "../../components/SocialLinks";
 import "./home.css";
 import WorksWrapper from "./WorksWrapper";
-import { FaFilePdf } from "react-icons/fa";
+import Services from "./Services";
+import Footer from "./Footer";
 
 const Home = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.hash !== "#contact") return;
+    if (location.hash !== "#contact" && location.hash !== "#services") return;
 
-    const contactSection = document.getElementById("contact");
-    if (!contactSection) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
 
     const timeoutId = window.setTimeout(() => {
-      contactSection.scrollIntoView({
+      target.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
@@ -30,7 +31,7 @@ const Home = () => {
       <Navbar />
       <div className="hero_section">
         <div>
-          <h1 className="text-4xl max-[992px]:text-center font-medium my-4 ">
+          <h1 className="text-4xl my-4 ">
             <span className="text-(--accent-color)">FULLSTACK</span> DEVELOPER
           </h1>
           <p>
@@ -48,43 +49,9 @@ const Home = () => {
         <SocialLinks />
       </div>
       <WorksWrapper />
+      <Services />
 
-      <footer id="contact" className="p-(--padding) shapedividers_com-6349">
-        <h1
-          data-aos="fade-up"
-          data-aos-duration="2000"
-          className="text-7xl max-[992px]:text-4xl text-wrap mb-10 text-center font-medium"
-        >
-          LET'S BUILD SOMETHING TOGETHER
-        </h1>
-        <div className="flex justify-center mb-10  items-center gap-3">
-          <button className="btn-12 px-[1.2rem] py-2">
-            <span>
-              {" "}
-              <a
-                className="gmail_link"
-                rel="noopener noreferrer"
-                target="_blank"
-                href="mailto:yeboahernest246@gmail.com"
-              >
-                Send a message
-              </a>
-            </span>
-          </button>
-
-          <button className="outline outline-(--accent-color) px-[1.2rem] rounded-(--radius) py-2 hover:scale-105 transition duration-200">
-            <a
-              rel="noopener noreferrer"
-              target="_blank"
-              href="/images/Ernest_Yeboah_Resume.pdf"
-              className="text-center   flex items-center gap-2 "
-            >
-              <FaFilePdf className="text-red-500" /> View My Resume
-            </a>
-          </button>
-        </div>
-        <SocialLinks />
-      </footer>
+      <Footer />
     </>
   );
 };

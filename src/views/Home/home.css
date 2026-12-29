@@ -19,61 +19,25 @@
 
   img {
     clip-path: polygon(11% 0%, 100% 0%, 85% 100%, 0% 100%);
-    width: 100%;
+    width: 80%;
     height: 70vh;
     object-position: top;
   }
 }
 
 .chips {
-  > * {
-    background-color: var(--alt-primary-color);
-    padding: 0.3rem 0.5rem;
-    border-radius: 10px;
-    font-size: 0.9rem;
-  }
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  background: #f3f4f6;
+  padding: 0.25rem 0.65rem;
+  color: var(--text-color);
+  font-size: 0.88rem;
 }
 
 .social_link {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-}
-
-.shapedividers_com-6349::before {
-  background-image: url('data:image/svg+xml;charset=utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.278 3.62" preserveAspectRatio="none"><path d="M35.278.092S8.238.267 0 3.62V.092z" opacity=".2" fill="%23f3f4f6"/><path d="M35.278.092S8.238.246 0 3.194V.092z" opacity=".2" fill="%23f3f4f6"/><path d="M35.278.092S8.238.223 0 2.738V.092zM35.278.092H0V0h35.278z" fill="%23f3f4f6"/></svg>');
-}
-
-.shapedividers_com-9634::before {
-  background-image: url('data:image/svg+xml;charset=utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35.278 3.62" preserveAspectRatio="none"><path d="M35.278.092S8.238.267 0 3.62V.092z" opacity=".2" fill="%23EFEFEF"/><path d="M35.278.092S8.238.246 0 3.194V.092z" opacity=".2" fill="%23ffffff"/><path d="M35.278.092S8.238.223 0 2.738V.092zM35.278.092H0V0h35.278z" fill="%23ffffff"/></svg>');
-}
-
-.shapedividers_com-9634,
-.shapedividers_com-6349 {
-  overflow: hidden;
-  position: relative;
-}
-.shapedividers_com-9634::before,
-.shapedividers_com-6349::before {
-  content: "";
-  font-family: "shape divider from ShapeDividers.com";
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  bottom: -0.1vw;
-  left: -0.1vw;
-  right: -0.1vw;
-  top: -0.1vw;
-  background-size: 100% 90px;
-  background-position: 50% 0%;
-}
-
-@media (min-width: 2100px) {
-  .shapedividers_com-9634::before,
-  .shapedividers_com-6349::before {
-    background-size: 100% calc(2vw + 90px);
-  }
 }
 
 .logos_section {
@@ -146,94 +110,4 @@ footer {
   & .btn-12:hover .gmail_link {
     color: #111;
   }
-}
-
-/* From Uiverse.io by doniaskima */
-.btn-12,
-.btn-12 *,
-.btn-12 :after,
-.btn-12 :before,
-.btn-12:after,
-.btn-12:before {
-  border: 0 solid;
-  box-sizing: border-box;
-}
-
-.btn-12 {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-appearance: button;
-  background-color: var(--accent-color);
-  background-image: none;
-  color: #fff;
-  line-height: 1.5;
-  margin: 0;
-  mask-image: radial-gradient(#000, #fff);
-  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
-}
-
-.btn-12:disabled {
-  cursor: default;
-}
-
-.btn-12:-moz-focusring {
-  outline: auto;
-}
-
-.btn-12 svg {
-  display: block;
-  vertical-align: middle;
-}
-
-.btn-12 [hidden] {
-  display: none;
-}
-
-.btn-12 {
-  border-radius: var(--radius);
-  overflow: hidden;
-  position: relative;
-}
-
-.btn-12 span {
-  mix-blend-mode: normal;
-  position: relative;
-  z-index: 1;
-}
-
-.btn-12:after,
-.btn-12:before {
-  background: linear-gradient(
-    90deg,
-    #fff 25%,
-    transparent 0,
-    transparent 50%,
-    #fff 0,
-    #fff 75%,
-    transparent 0
-  );
-  content: "";
-  inset: 0;
-  position: absolute;
-  transform: translateY(var(--progress, 100%));
-  transition: transform 0.2s ease;
-}
-
-.btn-12:after {
-  --progress: -100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0,
-    transparent 25%,
-    #fff 0,
-    #fff 50%,
-    transparent 0,
-    transparent 75%,
-    #fff 0
-  );
-  z-index: -1;
-}
-
-.btn-12:hover:after,
-.btn-12:hover:before {
-  --progress: 0;
 }

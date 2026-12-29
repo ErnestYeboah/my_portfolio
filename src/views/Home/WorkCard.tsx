@@ -3,18 +3,10 @@ import { useRef } from "react";
 type WorkCardProps = {
   title: string;
   video_url: string;
-  padding?: string;
-  fit?: "object-cover" | "object-contain" | "";
   attributesData: string[];
 };
 
-const WorkCard = ({
-  title,
-  video_url,
-  fit,
-  padding,
-  attributesData,
-}: WorkCardProps) => {
+const WorkCard = ({ title, video_url, attributesData }: WorkCardProps) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const handleVideoPlay = () => {
@@ -23,24 +15,26 @@ const WorkCard = ({
   };
 
   return (
-    <div className={`h-min-[75vh]  shadow ${padding || ""}  bg-white`}>
+    <article className="flex h-full flex-col overflow-hidden bg-white shadow">
       <video
         muted
         loop
         ref={videoRef}
         onMouseEnter={handleVideoPlay}
-        className={` h-[60vh] w-full ${fit} video `}
+        className="video aspect-video w-full shrink-0 bg-gray-100 object-contain"
         src={video_url || "/videos/amf_video.mp4"}
       ></video>
       <div className="p-4">
-        <p className="text-2xl mb-4 ">{title || "Amaeton Fashion House"}</p>
-        <div className="chips flex gap-2 flex-wrap">
+        <p className="mb-4">{title || "Amaeton Fashion House"}</p>
+        <ul className="flex gap-2 flex-wrap">
           {attributesData.map((item, index) => (
-            <p key={index}>{item}</p>
+            <li className="chips" key={index}>
+              {item}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-    </div>
+    </article>
   );
 };
 

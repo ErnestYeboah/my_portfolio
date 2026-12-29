@@ -1,0 +1,372 @@
+.services_page {
+  padding: clamp(3rem, 6vw, 5rem) var(--padding) 2rem;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.services_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.services_page .card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.4rem, 2.5vw, 2.25rem);
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: var(--text-color);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.services_page .card:hover {
+  background-color: #fff;
+  color: var(--text-color);
+}
+
+.services_page .card > :not(.shine, .background, .line) {
+  position: relative;
+  z-index: 2;
+}
+
+.services_page .shine {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.services_page .shine::before {
+  content: "";
+  position: absolute;
+  left: 34%;
+  bottom: 68%;
+  width: 100%;
+  padding-bottom: 100%;
+  transform: translateX(-50%);
+  filter: blur(46px);
+  background-image: conic-gradient(
+    from 205deg at 50% 50%,
+    transparent 0deg,
+    rgb(16 185 129 / 10%) 25deg,
+    rgb(52 211 153 / 3%) 295deg,
+    transparent 360deg
+  );
+}
+
+.services_page .background {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 48%;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background-image:
+    linear-gradient(rgb(21 128 61 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(21 128 61 / 8%) 1px, transparent 1px);
+  background-size: 58px 58px;
+}
+
+.services_page .tile {
+  position: absolute;
+  background-color: rgb(0 0 0 / 7%);
+  opacity: 0;
+  transform: scale(0.96);
+  animation-duration: 0.7s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  transition: opacity 0.35s ease;
+}
+
+.services_page .tile-1 {
+  top: 0;
+  left: 0;
+  height: 20%;
+  width: 22.5%;
+}
+.services_page .tile-2 {
+  top: 0;
+  left: 22.5%;
+  height: 20%;
+  width: 25%;
+}
+.services_page .tile-3 {
+  top: 0;
+  left: 47.5%;
+  height: 20%;
+  width: 22.5%;
+}
+.services_page .tile-4 {
+  top: 0;
+  left: 70%;
+  height: 20%;
+  width: 30%;
+}
+.services_page .tile-5 {
+  top: 20%;
+  left: 0;
+  height: 24%;
+  width: 25%;
+}
+.services_page .tile-6 {
+  top: 20%;
+  left: 25%;
+  height: 24%;
+  width: 24%;
+}
+.services_page .tile-7 {
+  top: 20%;
+  left: 49%;
+  height: 24%;
+  width: 26%;
+}
+.services_page .tile-8 {
+  top: 20%;
+  left: 75%;
+  height: 24%;
+  width: 25%;
+}
+.services_page .tile-9 {
+  top: 44%;
+  left: 12%;
+  height: 25%;
+  width: 25%;
+}
+.services_page .tile-10 {
+  top: 44%;
+  left: 50%;
+  height: 25%;
+  width: 28%;
+}
+
+.services_page .tile-4,
+.services_page .tile-6,
+.services_page .tile-10 {
+  animation-delay: 0.12s;
+  transition-delay: 0.12s;
+}
+
+.services_page .tile-2,
+.services_page .tile-5,
+.services_page .tile-8 {
+  animation-delay: 0.24s;
+  transition-delay: 0.24s;
+}
+
+@keyframes tile-flicker {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.services_page .line {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.services_page .line::before {
+  content: "";
+  position: absolute;
+  background-color: rgb(21 128 61 / 32%);
+  transition: transform 0.35s ease;
+  transition-delay: 0s;
+}
+
+.services_page .line-1 {
+  inset: 0 0 auto;
+  height: 1px;
+}
+.services_page .line-1::before {
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.services_page .line-2 {
+  inset: 0 0 0 auto;
+  width: 1px;
+}
+.services_page .line-2::before {
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.services_page .line-3 {
+  inset: auto 0 0;
+  height: 1px;
+}
+.services_page .line-3::before {
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.services_page .line-4 {
+  inset: 0 auto 0 0;
+  width: 1px;
+}
+.services_page .line-4::before {
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+
+.services_page .line-1::before {
+  transition-delay: 0.3s;
+}
+.services_page .line-2::before {
+  transition-delay: 0.38s;
+}
+.services_page .line-3::before {
+  transition-delay: 0.46s;
+}
+.services_page .line-4::before {
+  transition-delay: 0.54s;
+}
+
+.services_page .card:hover .shine {
+  opacity: 0.6;
+}
+.services_page .card:hover .background {
+  opacity: 1;
+}
+.services_page .card:hover .tile {
+  opacity: 1;
+  animation-name: tile-flicker;
+}
+.services_page .card:hover .line::before {
+  transform: scale(1);
+}
+
+.services_page .card:hover .service_rule {
+  background-color: rgb(21 128 61 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services_page .card,
+  .services_page .shine,
+  .services_page .tile,
+  .services_page .line::before {
+    transition: none;
+  }
+
+  .services_page .tile {
+    animation: none;
+  }
+
+  .services_page .card:hover .tile {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+.service_card_top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.service_number {
+  color: var(--accent-color);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.service_rule {
+  height: 1px;
+  flex: 1;
+  background: #e5e7eb;
+}
+
+.service_card h2 {
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.service_summary {
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 5rem;
+}
+
+.service_skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.services_cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding: 1.5rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.services_cta p {
+  margin: 0;
+}
+
+.services_cta a {
+  color: var(--accent-color);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.services_cta a span {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+
+.services_cta a:hover span {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 900px) {
+  .services_grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .service_summary {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .services_page {
+    padding-top: 3rem;
+  }
+
+  .services_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service_card_top {
+    margin-bottom: 1.75rem;
+  }
+
+  .services_cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
