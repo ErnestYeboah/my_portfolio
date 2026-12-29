@@ -5,7 +5,7 @@ const SkillsSection = () => {
   return (
     <section
       id="services"
-      className="services_page mt-(--padding!)"
+      className="services_page grid_surface mt-(--padding!)"
       aria-label="Services and skills"
     >
       <p data-aos="fade-up" className="about_section__eyebrow">

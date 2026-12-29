@@ -36,7 +36,7 @@ const Navbar = () => {
   }
 
   return (
-    <nav className="navbar  px-(--padding) py-(--padding-min) flex items-center justify-between border-b border-b-gray-200 ">
+    <nav className="navbar  px-(--padding) py-(--padding-min) flex items-center justify-between border-b border-b-gray-200 sticky top-0 w-full bg-gray-100! z-50">
       <h4 className="text-2xl">ERNEST YEBOAH</h4>
       <div className="navlinks flex gap-4 ">
         <Link data-aos-delay="300" data-aos="fade-up" to="/">

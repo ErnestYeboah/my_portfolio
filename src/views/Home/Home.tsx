@@ -6,6 +6,7 @@ import "./home.css";
 import WorksWrapper from "./WorksWrapper";
 import Services from "./Services";
 import Footer from "./Footer";
+import ScrollBall from "./ScrollBall";
 
 const Home = () => {
   const location = useLocation();
@@ -27,12 +28,17 @@ const Home = () => {
   }, [location.hash]);
 
   return (
-    <>
+    <div id="home-page" className="home_page">
       <Navbar />
       <div className="hero_section">
         <div>
           <h1 className="text-4xl my-4 ">
             <span className="text-(--accent-color)">FULLSTACK</span> DEVELOPER
+            <span
+              id="scroll-ball-start"
+              className="scroll_ball_start"
+              aria-hidden="true"
+            />
           </h1>
           <p>
             A Full-Stack Developer with professional experience building
@@ -52,7 +58,8 @@ const Home = () => {
       <Services />
 
       <Footer />
-    </>
+      <ScrollBall />
+    </div>
   );
 };
 

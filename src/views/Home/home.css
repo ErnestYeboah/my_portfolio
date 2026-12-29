@@ -1,4 +1,9 @@
+.home_page {
+  position: relative;
+}
+
 .hero_section {
+  position: relative;
   padding-inline: var(--padding);
   align-items: center;
   height: 90vh;
@@ -22,6 +27,48 @@
     width: 80%;
     height: 70vh;
     object-position: top;
+  }
+}
+
+.work_section {
+  z-index: 1;
+}
+
+.work_card {
+  background: rgb(255 255 255 / 84%);
+  backdrop-filter: blur(2px);
+}
+
+.scroll_ball_start {
+  display: inline-block;
+  width: 1px;
+  height: 1px;
+  vertical-align: middle;
+}
+
+.scroll_ball {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 30%,
+    #51c4c4 0%,
+    #078b8d 55%,
+    #00636b 100%
+  );
+  box-shadow: 0 5px 16px rgb(0 99 107 / 22%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll_ball {
+    display: none;
   }
 }
 

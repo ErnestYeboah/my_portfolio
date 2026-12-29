@@ -15,13 +15,13 @@ const WorkCard = ({ title, video_url, attributesData }: WorkCardProps) => {
   };
 
   return (
-    <article className="flex h-full flex-col overflow-hidden bg-white shadow">
+    <article className="work_card flex h-full flex-col overflow-hidden shadow">
       <video
         muted
         loop
         ref={videoRef}
         onMouseEnter={handleVideoPlay}
-        className="video aspect-video w-full shrink-0 bg-gray-100 object-contain"
+        className="video aspect-video w-full shrink-0 bg-transparent object-contain"
         src={video_url || "/videos/amf_video.mp4"}
       ></video>
       <div className="p-4">

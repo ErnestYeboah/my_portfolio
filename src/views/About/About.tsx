@@ -45,7 +45,7 @@ const About = () => {
 
         <SkillsSection />
 
-        <section className="about_section">
+        <section className="about_section grid_surface">
           <div className="about_section__heading">
             <div>
               <p data-aos="fade-up" className="about_section__eyebrow">

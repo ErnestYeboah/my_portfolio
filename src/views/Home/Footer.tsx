@@ -18,7 +18,14 @@ const Footer = () => (
     </div>
 
     <a className="footer_talk" href="mailto:yeboahernest246@gmail.com">
-      <span>Let’s talk</span>
+      <span className="footer_talk_label">
+        Let’s talk
+        <span
+          id="scroll-ball-end"
+          className="footer_ball_target"
+          aria-hidden="true"
+        />
+      </span>
       <span className="footer_arrow" aria-hidden="true">
         ↗
       </span>

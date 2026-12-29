@@ -74,6 +74,21 @@
   line-height: 0.95;
 }
 
+.footer_talk_label {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.footer_ball_target {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  opacity: 0;
+}
+
 .footer_arrow {
   flex: 0 0 auto;
   color: #078b8d;
@@ -151,6 +166,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .footer_ball_target {
+    background: #078b8d;
+    opacity: 1;
+  }
+
   .footer_talk,
   .footer_arrow,
   .footer_topline nav a,
