@@ -1,11 +1,13 @@
 import { useEffect } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./views/Home/Home";
 import About from "./views/About/About";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
 const App = () => {
+  const location = useLocation();
+
   useEffect(() => {
     AOS.init({
       duration: 1200,
@@ -15,6 +17,11 @@ const App = () => {
 
     AOS.refresh();
   }, []);
+
+  useEffect(() => {
+    if (location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.pathname]);
 
   return (
     <div>
