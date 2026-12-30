@@ -7,6 +7,7 @@ import WorksWrapper from "./WorksWrapper";
 import Services from "./Services";
 import Footer from "./Footer";
 import ScrollBall from "./ScrollBall";
+import Button from "../../components/Button";
 
 const Home = () => {
   const location = useLocation();
@@ -48,6 +49,7 @@ const Home = () => {
             user-focused applications and also hands-on experience building
             backend applications and RESTful APIs using Node.js and Express.js.
           </p>
+          <Button />
         </div>
         <figure data-aos="fade-up-left" className="mt-4">
           <img src="/images/profile.png" alt="profile_image" />
